@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#350d18">
+<title>Un diciembre contigo · Noelia</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap');
+:root{--wine:#350d18;--wine2:#571626;--gold:#e5c27b;--cream:#fff5e4;--green:#173b2d;--muted:#d8c6b5}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Montserrat, sans-serif;background:radial-gradient(ellipse at 50% 0%,#713047 0%,#3b101e 48%,#18070d 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:35px 35px}
+.lights{position:absolute;top:0;left:0;width:100%;height:62px;display:flex;justify-content:space-around;z-index:2;pointer-events:none}
+.lights:before{content:"";position:absolute;top:12px;left:-3%;width:106%;height:30px;border-top:2px solid #d5bd85;border-radius:50%}
+.bulb{width:9px;height:15px;border-radius:50%;margin-top:22px;position:relative;background:#f6d78e;box-shadow:0 0 12px #f6d78e;animation:twinkle 1.8s infinite alternate}
+.bulb:nth-child(3n){background:#e58a91;box-shadow:0 0 12px #e58a91;animation-delay:.4s}.bulb:nth-child(3n+1){background:#a9d7ad;box-shadow:0 0 12px #a9d7ad;animation-delay:.8s}
+@keyframes twinkle{from{opacity:.55;filter:brightness(.8)}to{opacity:1;filter:brightness(1.5)}}
+.snow{position:fixed;top:-15px;color:#fff;z-index:1;pointer-events:none;animation:fall linear infinite;text-shadow:0 0 5px white}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+main{position:relative;z-index:2;max-width:980px;margin:auto;padding:85px 20px 55px}
+header{text-align:center;margin-bottom:28px}
+.eyebrow{letter-spacing:5px;text-transform:uppercase;font-size:10px;color:var(--gold);font-weight:600}
+h1{font-family:"Great Vibes",cursive;font-size:clamp(54px,10vw,90px);font-weight:400;line-height:1;margin:13px 0 4px;color:#f6dfb1;text-shadow:0 3px 25px #e4ad6650}
+.subtitle{font-family:"Cormorant Garamond",serif;font-size:clamp(20px,4vw,27px);color:#f7e9d8;margin:0}
+.intro{max-width:600px;margin:17px auto 0;color:#ead8ca;font-size:12px;line-height:1.9;font-weight:300}
+.name{color:var(--gold);font-family:"Great Vibes",cursive;font-size:32px}
+.progress-wrap{max-width:430px;margin:25px auto 30px}
+.progress-label{display:flex;justify-content:space-between;font-size:10px;letter-spacing:1.5px;color:#e8d4c2;margin-bottom:8px;text-transform:uppercase}
+.progress{height:5px;border-radius:10px;background:#ffffff25;overflow:hidden}
+.progress-fill{height:100%;width:12.5%;background:linear-gradient(90deg,#b88a49,#f4dfa7);border-radius:10px;transition:width .4s}
+.calendar{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.day{min-height:135px;position:relative;border:1px solid #d9b9768a;border-radius:13px;background:linear-gradient(145deg,#70263a,#451321 72%);box-shadow:0 8px 18px #10040a70;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;transition:transform .22s,border-color .22s,filter .22s;padding:12px 7px;color:var(--cream)}
+.day:before{content:"";position:absolute;inset:5px;border:1px solid #e8c98445;border-radius:9px;pointer-events:none}
+.day:hover{transform:translateY(-4px);border-color:#f5dc9c;filter:brightness(1.13)}
+.day .number{font-family:"Cormorant Garamond",serif;font-size:47px;line-height:1;color:#f3d89e;text-shadow:0 2px 10px #f4d28c55}
+.day .label{font-size:9px;letter-spacing:1.3px;text-transform:uppercase;margin-top:8px;color:#f4dfc9}
+.day .ornament{font-size:17px;margin-top:7px}
+.day.unlocked{background:linear-gradient(145deg,#24513b,#143526 80%);border-color:#c5b276}
+.day.unlocked .number{color:#f6dfa6}
+.day.today{box-shadow:0 0 0 2px #e5c27b,0 0 24px #e5c27b55,0 8px 18px #10040a70}
+.day.locked{filter:saturate(.55);cursor:not-allowed;background:linear-gradient(145deg,#49202b,#2c1019)}
+.day.locked .number{color:#b89a7e}
+.day .lock{position:absolute;top:11px;right:13px;font-size:13px;opacity:.75}
+.footer{text-align:center;color:#ddc7b5;font-family:"Cormorant Garamond",serif;font-size:20px;margin-top:30px}
+.footer span{color:var(--gold);font-family:"Great Vibes",cursive;font-size:30px}
+.modal{position:fixed;inset:0;z-index:10;background:#10050bdc;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(7px)}
+.modal.show{display:flex}
+.paper{position:relative;max-width:570px;width:100%;max-height:88vh;overflow:auto;background:linear-gradient(145deg,#fff8eb,#f3e4cf);color:#48202a;border-radius:17px;padding:34px 27px 28px;box-shadow:0 20px 70px #0009;border:1px solid #d9bd83}
+.paper:before{content:"";position:absolute;inset:8px;border:1px solid #c8a86d;border-radius:11px;pointer-events:none}
+.close{position:absolute;right:20px;top:15px;border:0;background:transparent;color:#6b3440;font-size:27px;cursor:pointer;z-index:2}
+.content{position:relative;z-index:1;text-align:center;padding:8px}
+.content .small{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#9a7547}
+.content h2{font-family:"Great Vibes",cursive;font-weight:400;font-size:47px;color:#70283b;margin:12px 0 18px}
+.content p{font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.55;margin:0 0 14px;white-space:pre-line}
+.content .sign{font-family:"Great Vibes",cursive;font-size:32px;color:#8b4653;margin-top:18px}
+.video-link{display:inline-block;margin:4px 0 17px;padding:11px 20px;border-radius:30px;background:#70283b;color:#fff5e4;text-decoration:none;font-size:11px;letter-spacing:1px;box-shadow:0 5px 14px #70283b35}
+.video-link:hover{background:#4b1727}
+.notice{font-family:Montserrat,sans-serif!important;font-size:11px!important;color:#866d5d!important;margin-top:14px!important}
+@media(max-width:600px){main{padding:76px 13px 35px}.calendar{grid-template-columns:repeat(3,1fr);gap:9px}.day{min-height:118px}.day .number{font-size:42px}.day .label{font-size:8px}.paper{padding:30px 19px 24px}.content h2{font-size:41px}.content p{font-size:19px}}
+@media(max-width:370px){.calendar{gap:7px}.day{min-height:108px;padding:8px 4px}}
+</style>
+</head>
+<body>
+<div class="lights" aria-hidden="true">
+<div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+</div>
+<main>
+<header>
+<div class="eyebrow">Diciembre · 2026 · 24 pequeños regalos</div>
+<h1>Calendario de Adviento</h1>
+<p class="subtitle">Un diciembre lleno de motivos para sonreír</p>
+<p class="intro">Cada día guarda una pequeña sorpresa para ti. Abre una ventanita, descubre lo que preparé y recuerda que, incluso estando lejos, hay alguien que piensa muchísimo en ti.<br><span class="name">Para Noelia, con todo mi cariño.</span></p>
+</header>
+<div class="progress-wrap">
+<div class="progress-label"><span>Tu diciembre especial</span><span id="progressText">3 de 24 días</span></div>
+<div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+<section class="calendar" id="calendar" aria-label="Calendario de Adviento"></section>
+<div class="footer">Con cariño, <span>Adam</span> ♥</div>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="paper">
+<button class="close" onclick="closeModal()" aria-label="Cerrar">×</button>
+<div class="content" id="modalContent"></div>
+</div>
+</div>
+<script>
+const firstMonthUrl = "https://6b117b256413251bfcc56994--lucky-phoenix-1a7b0f.netlify.app/";
+const gifts = [
+{title:"Una pequeña bienvenida",icon:"🎄",body:"Ha llegado diciembre, y quería que este mes tuviera algo diferente para ti. Preparé estas 24 ventanitas pensando en ti, en tu sonrisa y en todas esas pequeñas cosas que hacen que seas tan especial para mí.\\n\\nNo puedo estar a tu lado cada día, pero sí puedo intentar hacerte sentir querida incluso desde lejos. Espero que cada sorpresa te saque una sonrisa.\\n\\nFeliz diciembre, mi Noelia. ❤️"},
+{title:"Diez cosas que adoro de ti",icon:"💗",body:"1. Tu sonrisa.\\n2. La forma en la que me hablas.\\n3. Tus ojos.\\n4. Tu manera de ser.\\n5. Lo bonita que haces cualquier conversación.\\n6. Tu cariño.\\n7. Tu forma de preocuparte.\\n8. Tus pequeños detalles.\\n9. La alegría que me transmites.\\n10. Que seas tú, simplemente tú.\\n\\nY podría seguir escribiendo muchísimas más. ❤️"},
+{title:"Nuestro primer mes",icon:"💌",link:firstMonthUrl,body:"Hoy tienes una sorpresa especial: nuestra página del primer mes. Allí está guardado un pedacito de todo lo que hemos vivido y de lo importante que eres para mí. Pulsa aquí para volver a ese recuerdo. ❤️"},
+{title:"Un poema para ti",icon:"🌹",body:"Aunque haya kilómetros entre nosotros,\\nsiempre encuentro la forma de llegar a ti.\\nEn cada pensamiento te hago un sitio,\\ny en cada día encuentro un motivo para sonreír.\\n\\nNo necesito tenerte cerca para quererte,\\nni verte cada instante para pensarte.\\nPorque hay personas que, incluso a la distancia,\\nconsiguen sentirse cerca del corazón.\\n\\nY tú eres una de ellas, Noelia. ❤️"},
+{title:"Un vídeo que me recordó a ti",icon:"🎬",video:"https://vt.tiktok.com/ZSsbeH32L/",body:"Ojalá pudiera estar ahora mismo contigo, abrazarte y decirte lo preciosa que eres. ❤️"},
+{title:"Qué bonito es conocerte",icon:"✨",body:"De todas las cosas que pueden pasar en un día, una de las que más me gustan es poder hablar contigo. Me encanta descubrir poco a poco más de ti, conocer tus gustos, escuchar cómo te ha ido y compartir hasta las conversaciones más tontas.\\n\\nQuizá no siempre encuentre las palabras perfectas, pero quiero que sepas que conocerte ha sido una de las cosas más bonitas que me han pasado. ❤️"},
+{title:"Siete planes que quiero vivir contigo",icon:"🗺️",body:"1. Ver una película abrazados.\\n2. Pasear sin mirar la hora.\\n3. Cocinar algo juntos.\\n4. Ver un atardecer.\\n5. Hacer muchas fotos y guardar recuerdos.\\n6. Reírnos por cualquier tontería.\\n7. Pasar una Navidad juntos algún día.\\n\\nNo tienen que ser planes enormes. Si son contigo, ya serán especiales. ❤️"},
+{title:"Creo que sabes de quién hablo",icon:"💞",video:"https://vt.tiktok.com/ZSsbdS7y7/",body:"Creo que ya sabes perfectamente de quién estoy hablando. Sí, eres tú, Noelia. Si pudiera, te estaría recordando cada día esas cosas bonitas que veo en ti. ❤️"},
+{title:"Una promesa",icon:"🤍",body:"No te prometo que todos los días serán perfectos, porque sé que no es así. Pero sí quiero prometerte que intentaré cuidarte, escucharte, hablar las cosas contigo y demostrarte con hechos lo importante que eres para mí.\\n\\nQuiero que podamos seguir aprendiendo el uno del otro, creciendo y creando recuerdos bonitos, paso a paso. ❤️"},
+{title:"Aunque estemos lejos",icon:"🌙",body:"A veces la distancia se nota más de lo que nos gustaría. Hay momentos en los que daría cualquier cosa por poder verte, abrazarte y contarte las cosas mirándote a los ojos.\\n\\nPero también pienso que, a pesar de los kilómetros, hemos encontrado una manera de estar presentes en la vida del otro. Y eso me parece precioso. Ojalá llegue el día en que ya no tengamos que despedirnos a través de una pantalla. ❤️"},
+{title:"Una canción para nosotros",icon:"🎶",body:"Hoy quería dejarte un pequeño regalo musical. Busca una canción que te guste, ponte cómoda y escúchala pensando en nosotros.\\n\\nMe gustaría que algún día tengamos una canción que, al escucharla, nos lleve directamente a un recuerdo bonito de los dos. Y que cada vez que suene nos saque una sonrisa. ❤️"},
+{title:"Doce motivos por los que eres especial",icon:"🌷",body:"Por tu forma de sonreír, por tu mirada, por tu cariño, por tu paciencia, por cómo cuentas tus cosas, por tus ocurrencias, por tu manera de escuchar, por tu dulzura, por tus detalles, por tu personalidad, por cómo haces que te eche de menos y por ser tú.\\n\\nNo eres especial por una sola cosa. Lo eres por el conjunto de todo lo que te hace ser Noelia. ❤️"},
+{title:"Unas palabras que quiero que escuches",icon:"🎥",video:"https://vt.tiktok.com/ZSsbdnmHe/",body:"A veces siento que las palabras no son suficientes para demostrarte todo lo que significas para mí. Eres maravillosa, Noelia, y aunque te lo diga mil veces, nunca será suficiente para expresar cuánto te amo. ❤️"},
+{title:"Una carta para ti",icon:"✉️",body:"Mi Noelia:\\n\\nQuiero que sepas que valoro muchísimo tenerte en mi vida. Me gustan tus formas, tus detalles y hasta esas pequeñas cosas que quizá tú ni siquiera notas. Me haces ilusión, me haces sonreír y consigues que un día normal tenga algo especial.\\n\\nGracias por compartir conmigo tus momentos, por dejarme conocerte y por formar parte de mis días. Ojalá pueda seguir demostrándote todo esto con palabras, detalles y, algún día, abrazos de verdad.\\n\\nTe amo. ❤️"},
+{title:"Entre Cartagena y Málaga",icon:"🌅",body:"Entre Cartagena y Málaga hay kilómetros, carreteras y un montón de distancia. Pero también hay dos personas que pueden mirar el mismo cielo y pensar la una en la otra.\\n\\nOjalá algún día cambiemos las llamadas por paseos, los mensajes por conversaciones cara a cara y las despedidas por abrazos que duren un poquito más. Hasta entonces, guardo la ilusión de ese momento. ❤️"},
+{title:"Mil cosas y tú en mis pensamientos",icon:"💭",video:"https://vt.tiktok.com/ZSsbdsTCM/",body:"Aunque esté ocupado haciendo mil cosas, siempre hay una parte de mí que está pensando en ti, Noelia. Porque estés donde estés y haga lo que haga, siempre estás en mis pensamientos. Te amo muchísimo. ❤️"},
+{title:"Cosas que quiero vivir a tu lado",icon:"🎁",body:"Quiero compartir contigo días tranquilos, tardes de películas, paseos improvisados, comidas ricas, viajes, celebraciones, bromas que solo entendamos nosotros y momentos sencillos que se conviertan en recuerdos.\\n\\nNo necesito que todo sea perfecto. Me basta con que podamos disfrutarlo juntos. ❤️"},
+{title:"Una mirada al futuro",icon:"⭐",body:"No sé exactamente cómo será el futuro ni qué caminos nos esperan, pero sí sé que me hace ilusión imaginar momentos contigo. Me gustaría que sigamos conociéndonos, apoyándonos en nuestros objetivos y celebrando cada pequeño logro.\\n\\nQue nunca nos falten las ganas de hablar, la confianza y los motivos para reírnos juntos. ❤️"},
+{title:"Mi regalo de Navidad",icon:"🎅",video:"https://vt.tiktok.com/ZSsbRJm7e/",body:"Esta Navidad no quiero pedir muchos regalos. Si pudiera elegir uno, sería poder compartir mi vida contigo, llenarla de abrazos, besos y momentos a tu lado. Ojalá algún día podamos vivir todas esas cosas que tanto soñamos. Te amo, Noelia. ❤️"},
+{title:"Esos pequeños detalles",icon:"🦋",body:"Me encantan esas pequeñas cosas tuyas que quizá parecen normales: cómo escribes, cómo cuentas algo que te hace ilusión, tus ocurrencias, tus mensajes inesperados y la forma en que consigues alegrarme un rato.\\n\\nA veces no hace falta hacer algo enorme para hacer feliz a alguien. Tú tienes esa capacidad con detalles muy pequeños. ❤️"},
+{title:"Una sorpresa inesperada",icon:"🎀",body:"Hoy la sorpresa es una misión: cuando puedas, piensa en tres cosas que te gustaría hacer conmigo cuando nos veamos. No tienen que ser planes grandes ni caros. Quiero conocer esas pequeñas ilusiones tuyas y, si podemos, convertirlas en recuerdos.\\n\\nYo ya tengo muchas ideas. ❤️"},
+{title:"Feliz Navidad, mi Noelia",icon:"🎄",body:"Feliz Navidad, preciosa. Ojalá hoy estés rodeada de cariño, tranquilidad y momentos bonitos. Aunque no pueda estar ahí para darte un abrazo, quiero que sientas que estoy pensando en ti y deseándote lo mejor.\\n\\nGracias por formar parte de mi vida y por hacer que este diciembre tenga un significado especial. Te mando todo mi cariño. ❤️"},
+{title:"Antes de que llegue la Navidad",icon:"🕯️",body:"Antes de que termine este calendario, quiero recordarte algo: no tienes que hacer nada extraordinario para ser importante para mí. Me gusta quién eres, con tus días buenos, tus días difíciles, tus ilusiones y tus pequeñas rarezas.\\n\\nEspero que nunca dudes de lo mucho que vales y de lo especial que eres. ❤️"},
+{title:"Mi último regalo de diciembre",icon:"❤️",body:"Mi querida Noelia:\\n\\nLlegamos al último día de este calendario. Preparé cada sorpresa pensando en ti y deseando que, al abrirla, apareciera aunque fuera una pequeña sonrisa en tu cara.\\n\\nNo hay una página ni un regalo que pueda explicar por completo lo que siento. Quiero seguir creando recuerdos contigo, seguir conociéndote y hacer que algún día podamos vivir de cerca todo lo que ahora imaginamos desde lejos.\\n\\nGracias por ser tú, por estar en mi vida y por hacer especial este diciembre.\\n\\nTe amo muchísimo. Feliz Navidad, mi Noelia. ❤️"}
+];
+const today = new Date();
+const currentMonth = today.getFullYear() === 2026 && today.getMonth() === 11 ? today.getDate() : (today < new Date(2026,11,1) ? 0 : 24);
+const unlockedThrough = Math.max(3, Math.min(24, currentMonth));
+const calendar = document.getElementById("calendar");
+const ornaments = ["✦","❄","♥","✧","❅","✦"];
+gifts.forEach((gift,index)=>{
+  const n=index+1, unlocked=n<=unlockedThrough;
+  const btn=document.createElement("button");
+  btn.className="day "+(unlocked?"unlocked":"locked")+(n===unlockedThrough?" today":"");
+  btn.type="button";
+  btn.innerHTML=`${unlocked?"":'<span class="lock">🔒</span>'}<span class="number">${String(n).padStart(2,"0")}</span><span class="label">${unlocked?"Abrir sorpresa":"Se abre el "+n+" de diciembre"}</span><span class="ornament">${gift.icon||ornaments[index%ornaments.length]}</span>`;
+  btn.setAttribute("aria-label",`Día ${n}${unlocked?", abrir sorpresa":", bloqueado"}`);
+  btn.addEventListener("click",()=>openGift(n-1));
+  calendar.appendChild(btn);
+});
+document.getElementById("progressText").textContent=`${unlockedThrough} de 24 días`;
+document.getElementById("progressFill").style.width=`${unlockedThrough/24*100}%`;
+function openGift(index){
+  const g=gifts[index],day=index+1;
+  if(day>unlockedThrough){return;}
+  if(day===3){
+    const opened=window.open(firstMonthUrl,"_blank","noopener,noreferrer");
+    if(opened){return;}
+  }
+  let html=`<div class="small">Día ${String(day).padStart(2,"0")} · Una sorpresa para ti</div><h2 id="modalTitle">${g.title}</h2>`;
+  if(g.link){html+=`<p>${g.body}</p><a class="video-link" href="${g.link}" target="_blank" rel="noopener">Abrir nuestro primer mes ♥</a>`;}
+  else{
+    if(g.video){html+=`<a class="video-link" href="${g.video}" target="_blank" rel="noopener">Ver vídeo ❤️</a>`;}
+    html+=`<p>${g.body}</p>`;
+  }
+  html+=`<div class="sign">Con cariño, Adam</div>`;
+  if(day===3){html+=`<p class="notice">Si no se abrió automáticamente, pulsa el enlace de arriba.</p>`;}
+  document.getElementById("modalContent").innerHTML=html;
+  document.getElementById("modal").classList.add("show");
+}
+function closeModal(){document.getElementById("modal").classList.remove("show");}
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+for(let i=0;i<32;i++){
+ const flake=document.createElement("div");flake.className="snow";flake.textContent=["❄","✧","·"][i%3];
+ flake.style.left=Math.random()*100+"%";flake.style.opacity=(.25+Math.random()*.65).toFixed(2);
+ flake.style.fontSize=(8+Math.random()*12)+"px";flake.style.animationDuration=(8+Math.random()*13)+"s";
+ flake.style.animationDelay=(-Math.random()*18)+"s";document.body.appendChild(flake);
+}
+</script>
+</body>
+</html>
